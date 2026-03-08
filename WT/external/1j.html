@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,td,th{
+            border: solid 2px ;
+        }
+    </style>
+</head>
+<body>
+    <div id="myinfo"></div>
+    <div id="myform">
+        <form class="form">
+            <label>Name: </label>
+            <input type="text" id="name" >
+            <br>
+            <label>Roll number: </label>
+            <input type="number" id="rollno">
+            <br>
+            <label>Subject 1 marks: </label>
+            <input type="text" id="s1name">
+            <input type="number" id="s1marks">
+            <br>
+            <label> Subject 2 marks: </label>
+            <input type="text" id="s2name">
+            <input type="number" id="s2marks">
+            <br>
+            <input type="button" value="submit" onclick="myfunc()">
+        </form>
+        
+    </div>
+    <script>
+        function myfunc(){
+            document.getElementById("myform").style.display='none';
+
+            let info=`
+            <div class="sinfo">
+                <h3> Student info:</h3>
+
+                <table>
+                    <tr>
+                        <td>Name</td>
+                        <td>${document.getElementById("name").value}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Roll number</td>
+                        <td>${document.getElementById("rollno").value}</td>
+                    </tr>
+
+                    <tr>
+                        <td>${document.getElementById("s1name").value}</td>
+                        <td>${document.getElementById("s1marks").value}</td>
+                    </tr>
+
+                    <tr>
+                        <td>${document.getElementById("s2name").value}</td>
+                        <td>${document.getElementById("s2marks").value}</td>
+                    </tr>
+                </table>
+            </div>
+            `
+            document.getElementById("myinfo").innerHTML=info;
+        }
+    </script>
+</body>
+</html>

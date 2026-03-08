@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="msg">
+    <button id="btn">send</button>
+    <pre id="dis"></pre>
+    <script>
+        const log=document.getElementById("dis");
+        const ws=new WebSocket("ws://localhost:4002");
+        ws.onopen=()=>log.innerText+="connected";
+        ws.onmessage=(e)=>log.innerText+=e.data;
+        ws.onclose=()=>log.innerText+="close";
+
+        document.getElementById("btn").onclick=()=>{
+            const msg=document.getElementById("msg").value;
+            ws.send(msg);
+            log.innerText+=msg;
+        }
+    </script>
+</body>
+</html>

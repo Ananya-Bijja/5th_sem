@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h1"></h1>
+    <script>
+       
+
+
+        window.addEventListener('beforeunload', function (e) {
+            e.preventDefault();
+            e.returnValue = 'Are you sure you want to leave this page?';
+        });
+        
+        const browserInfo = navigator.userAgent;
+        document.write("Your browser info: " + browserInfo + "<br>");
+
+
+    </script>
+    <button onclick="alert('BOM: Alert box!')">alert</button>
+    <button id=""
+    <button onclick="location.href='https://www.example.com'">Go to Example.com</button>
+</body>
+</html>

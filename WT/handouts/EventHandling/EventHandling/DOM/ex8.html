@@ -1,0 +1,32 @@
+<!--
+Example:7. change — When input value changes--->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="dropdown">
+  <option value="apple">Apple</option>
+  <option value="banana">Banana</option>
+  <option value="cherry">Cherry</option>
+</select>
+
+<script>
+  document.getElementById("dropdown").addEventListener("change", function () {
+    alert("You selected: " + this.value);
+  });
+
+//What happens?
+//When you select a different option from the dropdown, it shows an alert with the selected fruit.
+
+</script>
+</body>
+</html>
+
+
+
+

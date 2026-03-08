@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .striked{
+        text-decoration :line-through;
+        color:gray;
+    }
+</style>
+</head>
+
+<body>
+    <div>
+        <h1>MY TO-DO LIST</h1>
+        <input type="text" placeholder="enter task" id="myInput">
+        <button type="submit" id="myBtn"> submit </button>
+        <ol id="myList"></ol>
+    </div>
+    <script>
+        const btn=document.getElementById("myBtn")
+        const list=document.getElementById("myList")
+        const input = document.getElementById("myInput");
+        btn.addEventListener('click', () => { 
+        const t=document.createElement("li") 
+        t.textContent=input.value;
+        list.appendChild(t)
+        input.value="";
+        
+
+        const del=document.createElement("button")
+        del.textContent="delete"
+        del.addEventListener('click',()=>{
+            t.remove();
+        })
+
+        const complete=document.createElement("button")
+        complete.textContent="done"
+        complete.addEventListener('click',()=>{
+            t.classList.toggle("striked");
+        })
+
+        t.appendChild(del)
+        t.appendChild(complete)
+    })
+    </script>
+</body>
+</html>

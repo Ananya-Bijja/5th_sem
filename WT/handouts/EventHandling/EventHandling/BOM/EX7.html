@@ -1,0 +1,17 @@
+<!--- 7. setInterval() – Repeat code every few seconds-->
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="startClock()">Start Clock</button>
+  <h3 id="clock"></h3>
+
+  <script>
+    function startClock() {
+      setInterval(function () {
+        document.getElementById("clock").innerText = new Date().toLocaleTimeString();
+      }, 1000);
+    }
+    //setInterval() keeps running a function repeatedly — used here to show a live clock.
+  </script>
+</body>
+</html>

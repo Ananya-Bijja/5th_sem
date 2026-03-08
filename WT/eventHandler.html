@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <button id="myBtn" > click me! </button>
+    <script> 
+        const btn = document.getElementById('myBtn'); 
+        btn.addEventListener('click', () => { 
+        alert('Button clicked!'); 
+}); 
+btn.addEventListener('click', () => console.log('Handler 1')); 
+btn.addEventListener('click', () => console.log('Handler 2')); 
+    </script>
+</body>
+</html>

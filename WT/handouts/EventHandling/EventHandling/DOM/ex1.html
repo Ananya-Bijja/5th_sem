@@ -1,0 +1,47 @@
+<!----
+What is Event Handling?
+Event handling in JavaScript refers to writing code that responds to user actions on a webpage. These actions include:
+•	Clicking a button
+•	Typing in a textbox
+•	Hovering over an element
+•	Submitting a form
+•	Pressing a key
+
+JavaScript allows us to listen to these events and execute code when they occur.
+
+Common events
+---------------
+Event Type	    Description
+click	          When an element is clicked
+mouseover	      When mouse hovers over element
+mouseout	      When mouse leaves element
+keydown	        When a key is pressed down
+keyup	          When a key is released
+submit	        When a form is submitted
+change	        When input value changes
+
+-->
+
+<!--Syntax of Event Handling: 1.Inline Event-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="greet()">Click Me</button>
+<script>
+  function greet() 
+  {
+    alert("Button Clicked:Hello from Inline Event!");
+  };
+</script>
+
+</body>
+</html>
+
+
+

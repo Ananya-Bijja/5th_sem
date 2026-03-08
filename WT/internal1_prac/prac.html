@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Fruit Market</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #f0f2f5; font-family: 'Poppins', sans-serif; }
+    .main-title { font-weight: 700; color: #333; }
+    .navbar-brand { font-weight: 600; }
+    .section-card { background-color: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 2rem; }
+    .fruit-card { transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #e9ecef; }
+    .fruit-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+    .flip-card { perspective: 1000px; height: 200px; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 10px; overflow: hidden; }
+    .flip-card-front img { width: 100%; height: 100%; object-fit: cover; }
+    .flip-card-back { background: #ffecb3; color: #333; transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; padding: 15px; text-align: center; font-size: 0.9rem; }
+    .like-btn { cursor: pointer; color: #e74c3c; font-size: 1.2rem; }
+    .rating span { cursor: pointer; font-size: 20px; color: #ced4da; }
+    .rating .active { color: #f39c12; }
+    .cart-badge { position: absolute; top: 5px; right: -5px; transform: translate(50%, -50%); background: #dc3545; color: white; border-radius: 50%; padding: 2px 6px; font-size: 12px; border: 1px solid white; }
+    #filter-by-type { background-color: #fff3cd; border: 1px solid #ffeeba; font-weight: 500; text-align: center; }
+    .cart-table-header { background-color: #e9f5e9; }
+    .toast-container { position: fixed; bottom: 1rem; right: 1rem; z-index: 1055; }
+  </style>
+</head>
+<body>
+  <div class="container text-center my-4">
+    <h1 class="main-title">Fruits Market 🍎🍌</h1>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"> Froot Market</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown">
+              Products
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="products.html?type=all" target="_blank">All Fruits</a></li>
+              <li><a class="dropdown-item" href="products.html?type=Stone Fruit" target="_blank">Stone Fruit</a></li>
+              <li><a class="dropdown-item" href="products.html?type=Berry" target="_blank">Berry</a></li>
+              <li><a class="dropdown-item" href="products.html?type=Tropical" target="_blank">Tropical</a></li>
+              <li><a class="dropdown-item" href="products.html?type=Exotic" target="_blank">Exotic</a></li>
+              <li><a class="dropdown-item" href="products.html?type=Melon" target="_blank">Melon</a></li>
+            </ul>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="#cart">Cart <span id="cart-count" class="cart-badge">0</span></a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid my-4">
+    <div class="row">
+      <div class="col-lg-2">
+        <div class="section-card p-3">
+          <h5 class="fw-bold">Sort & Filter</h5>
+          <div class="mb-3">
+            <label class="form-label">Sort by</label>
+            <select id="sort-options" class="form-select">
+              <option value="">Select</option>
+              <option value="name">Name (A-Z)</option>
+              <option value="low-high">Price (Low-High)</option>
+              <option value="high-low">Price (High-Low)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Filter by Type</label>
+            <select id="filter-dropdown" class="form-select" style="background-color: #FEF3C7; border-color: #FDE68A;">
+              <option value="all">All</option>
+              <option value="Stone Fruit">Stone Fruit</option>
+              <option value="Berry">Berry</option>
+              <option value="Tropical">Tropical</option>
+              <option value="Exotic">Exotic</option>
+              <option value="Melon">Melon</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-10">
+        <div class="row" id="fruits-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section-card" id="cart">
+    <div class="d-flex align-items-center mb-3">
+      <h3 class="mb-0">🛒 Cart</h3>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead class="cart-table-header">
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Cost (Each)</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+      </table>
+    </div>
+    <div class="text-end fw-bold fs-5 mt-3">
+      Total Amount: <span id="cart-total">₹0</span>
+    </div>
+  </div>
+
+  <div class="container section-card" id="contact">
+    <h3>Contact Us</h3>
+    <p class="mb-1">Email: support@example.com</p>
+    <p class="mb-0">Phone: +91-1234567890</p>
+  </div>
+
+  <div class="toast-container">
+    <div id="cart-toast" class="toast align-items-center text-white bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">Item added to cart!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script> 
+  fruits=[]
+  cart=[]
+  currentFruits=[]
+    async function loadFruits() {
+        const res=await fetch("fruits.json");
+        fruits= await res.json();
+        currentFruits=[...fruits];
+        displayFruits();
+        updateCart();
+    }
+    function displayFruits(list){
+        container=document.getElementById("fruits-container");
+        container.innerHTML="";
+        list.forEach((fruit,index) => {
+          
+        });
+    }
+  </script>
+
+
+  </body>
+</html>

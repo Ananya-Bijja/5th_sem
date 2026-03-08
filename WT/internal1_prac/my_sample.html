@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Fruit Market</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f0f2f5; /* Light grey background for better contrast */
+      font-family: 'Poppins', sans-serif;
+    }
+    .main-title {
+        font-weight: 700;
+        color: #333;
+    }
+    .navbar-brand {
+        font-weight: 600;
+    }
+    .section-card {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-bottom: 2rem;
+    }
+    
+    .fruit-card{
+      transition: transform 0.2s box-shadow 0.2s;
+      border:1px solid #333;
+    }
+    .fruit-card:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px #333;
+    }
+
+    .flip-card{
+      perspective: 1000px;
+      height: 200px;
+    }
+    .flip-card-inner{
+      position: relative;
+      width: 100%; height:100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner{
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,.flip-card-back{
+      position: absolute;
+      width: 100%; height: 100%;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .flip-card-front img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .flip-card-back{
+      transform: rotateY(180deg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    
+    .like-btn { cursor: pointer; color: #e74c3c; font-size: 1.2rem; }
+    .rating span { cursor: pointer; font-size: 20px; color: #ced4da; }
+    .rating .active { color: #f39c12; }
+    .cart-badge {
+      position: absolute; top: 5px; right: -5px;
+      transform: translate(50%, -50%);
+      background: #dc3545; color: white;
+      border-radius: 50%; padding: 2px 6px; font-size: 12px;
+      border: 1px solid white;
+    }
+    #filter-by-type {
+        background-color: #fff3cd;
+        border: 1px solid #ffeeba;
+        font-weight: 500;
+        text-align: center;
+    }
+    .cart-table-header {
+      background-color: #e9f5e9; /* Light green from the screenshot */
+    }
+    .toast-container { position: fixed;bottom: 1rem; left: 50%; transform: translate(-50%,-50%); z-index: 1055; }
+  </style>
+</head>
+<body>
+  <div class="container text-center my-4">
+    <h1 class="main-title">Fruits Market 🍎🍌</h1>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"> Froot Market</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown">
+              Products
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="products.html?type=all" target="_blank">All Fruits</a></li>
+                <li><a class="dropdown-item" href="products.html?type=Stone Fruit" target="_blank">Stone Fruit</a></li>
+                <li><a class="dropdown-item" href="products.html?type=Berry" target="_blank">Berry</a></li>
+                <li><a class="dropdown-item" href="products.html?type=Tropical" target="_blank">Tropical</a></li>
+                <li><a class="dropdown-item" href="products.html?type=Exotic" target="_blank">Exotic</a></li>
+                <li><a class="dropdown-item" href="products.html?type=Melon" target="_blank">Melon</a></li>
+
+            </ul>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="#cart">Cart <span id="cart-count" class="cart-badge">0</span></a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid my-4">
+    <div class="row">
+      <div class="col-lg-2">
+          <div class="section-card p-3">
+              <h5 class="fw-bold">Sort & Filter</h5>
+              <div class="mb-3">
+                  <label class="form-label">Sort by</label>
+                  <select id="sort-options" class="form-select">
+                      <option value="">Select</option>
+                      <option value="name">Name (A-Z)</option>
+                      <option value="low-high">Price (Low-High)</option>
+                      <option value="high-low">Price (High-Low)</option>
+                  </select>
+              </div>
+              <div>
+                  <label class="form-label">Filter by Type</label>
+                  <select id="filter-dropdown" class="form-select" style="background-color: #FEF3C7; border-color: #FDE68A;">
+                      <option value="all">All</option>
+                      <option value="Stone Fruit">Stone Fruit</option>
+                      <option value="Berry">Berry</option>
+                      <option value="Tropical">Tropical</option>
+                      <option value="Exotic">Exotic</option>
+                      <option value="Melon">Melon</option>
+                  </select>
+              </div>
+          </div>
+      </div>
+
+
+      <div class="col-lg-10">
+        <div class="row" id="fruits-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section-card" id="cart">
+        <div class="d-flex align-items-center mb-3">
+            <h3 class="mb-0">🛒 Cart</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="cart-table-header">
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Cost (Each)</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+            </table>
+        </div>
+        <div class="text-end fw-bold fs-5 mt-3">
+            Total Amount: <span id="cart-total">₹0</span>
+        </div>
+    </div>
+
+
+  <div class="container section-card" id="contact">
+        <h3>Contact Us</h3>
+        <p class="mb-1">Email: support@example.com</p>
+        <p class="mb-0">Phone: +91-1234567890</p>
+    </div>
+
+
+  <div class="toast-container">
+    <div id="cart-toast" class="toast align-items-center text-white bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">Item added to cart!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const fruits = [
+        { name: "Apple", type: "Stone Fruit", price: 50, desc: "Crisp and sweet, great for snacking.", img: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&q=80&w=500" },
+        { name: "Avocado", type: "Exotic", price: 95, desc: "Creamy and rich in healthy fats.", img: "https://images.unsplash.com/photo-1525381992525-168d6c757a3e?auto=format&fit=crop&q=80&w=500" },
+        { name: "Banana", type: "Tropical", price: 20, desc: "A great source of potassium.", img: "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&q=80&w=500" },
+        { name: "Blueberry", type: "Berry", price: 120, desc: "Rich in antioxidants and flavor.", img: "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&q=80&w=500" },
+        { name: "Cantaloupe", type: "Melon", price: 60, desc: "Sweet and juicy summer melon.", img: "https://images.unsplash.com/photo-1571575239976-181827c148a0?auto=format&fit=crop&q=80&w=500" },
+        { name: "Cherry", type: "Stone Fruit", price: 180, desc: "Sweet, tart, and delicious.", img: "https://images.unsplash.com/photo-1528820352003-936a2b85239e?auto=format&fit=crop&q=80&w=500" },
+        { name: "Grapes", type: "Berry", price: 70, desc: "Perfect for a healthy snack.", img: "https://images.unsplash.com/photo-1537952089254-25d21a248f3b?auto=format&fit=crop&q=80&w=500" },
+        { name: "Guava", type: "Tropical", price: 55, desc: "A tropical treat rich in vitamin C.", img: "https://images.unsplash.com/photo-1616875042459-19b884d6af35?auto=format&fit=crop&q=80&w=500" }
+    ];
+
+    let cart = [];
+    let currentFruits = [...fruits];
+
+    function displayFruits(list) {
+      const container = document.getElementById("fruits-container");
+      container.innerHTML = "";
+      list.forEach((fruit, index) => {
+        // Find the original index to ensure likes/cart work correctly
+        const originalIndex = fruits.findIndex(f => f.name === fruit.name);
+        container.innerHTML += `
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 fruit-card">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="${fruit.img}" alt="${fruit.name}">
+                            </div>
+                            <div class="flip-card-back"><p>${fruit.desc}</p></div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">${fruit.name}</h5>
+                        <p class="card-text text-muted small">${fruit.type}</p>
+                        <p class="card-text fs-5 fw-bold">₹${fruit.price}</p>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="rating" data-index="${originalIndex}">
+                                ${[1,2,3,4,5].map(star => `<span data-star="${star}">☆</span>`).join("")}
+                            </div>
+                            <span class="like-btn" onclick="likeFruit(${originalIndex})">❤️ <span id="like-${originalIndex}">0</span></span>
+                        </div>
+                        <button class="btn btn-success w-100 mt-2" onclick="addToCart(${originalIndex})">Add to Cart</button>
+                    </div>
+                </div>
+            </div>`;
+      });
+
+      // Enable star rating
+      document.querySelectorAll(".rating span").forEach(star => {
+        star.addEventListener("click", function() {
+          let parent = this.parentElement;
+          let selected = parseInt(this.dataset.star);
+          parent.querySelectorAll("span").forEach((s, i) => {
+            s.innerHTML = (i < selected) ? "★" : "☆";
+            s.classList.toggle("active", i < selected);
+          });
+        });
+      });
+    }
+
+    function likeFruit(index) {
+      const likeSpan = document.getElementById(`like-${index}`);
+      likeSpan.textContent = parseInt(likeSpan.textContent) + 1;
+    }
+
+    function addToCart(index) {
+      let item = cart.find(f => f.name === fruits[index].name);
+      if (item) item.qty++;
+      else cart.push({...fruits[index], qty: 1});
+      updateCart();
+      new bootstrap.Toast(document.getElementById("cart-toast")).show();
+    }
+
+    function updateCart() {
+        const cartItems = document.getElementById("cart-items");
+        const cartTotalSpan = document.getElementById("cart-total");
+        const cartCount = document.getElementById("cart-count");
+        cartItems.innerHTML = "";
+        let total = 0, count = 0;
+        
+        if (cart.length === 0) {
+            cartItems.innerHTML = '<tr><td colspan="5" class="text-center py-4">Your cart is empty.</td></tr>';
+        } else {
+            cart.forEach((fruit, idx) => {
+                total += fruit.price * fruit.qty;
+                count += fruit.qty;
+                cartItems.innerHTML += `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="${fruit.img}" alt="${fruit.name}" class="me-2" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                                <span>${fruit.name}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center justify-content-start">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, -1)">-</button>
+                                <span class="mx-2 fw-bold">${fruit.qty}</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>₹${fruit.price}</td>
+                        <td class="fw-bold">₹${fruit.price * fruit.qty}</td>
+                        <td><button class="btn btn-danger btn-sm" onclick="removeFromCart(${idx})">Remove</button></td>
+                    </tr>
+                `;
+            });
+        }
+        
+        cartTotalSpan.textContent = `₹${total}`;
+        cartCount.textContent = count;
+    }
+
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+    
+    function applySortAndFilter() {
+        let filtered = [...fruits];
+        const filterType = document.getElementById("filter-dropdown").value;
+        if (filterType !== 'all') {
+            filtered = filtered.filter(f => f.type === filterType);
+        }
+
+        const sortValue = document.getElementById("sort-options").value;
+        if (sortValue === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+        if (sortValue === "low-high") filtered.sort((a, b) => a.price - b.price);
+        if (sortValue === "high-low") filtered.sort((a, b) => b.price - a.price);
+        
+        currentFruits = filtered;
+        displayFruits(currentFruits);
+    }
+
+    // Sorting event
+    document.getElementById("sort-options").addEventListener("change", applySortAndFilter);
+
+    // Filter dropdown event
+    document.getElementById("filter-dropdown").addEventListener("change", applySortAndFilter);
+
+    // Filter from navbar links
+    function filterFromNav(type) {
+        document.getElementById("filter-dropdown").value = type;
+        applySortAndFilter();
+    }
+
+    // Initial display
+    window.onload = () => {
+      displayFruits(fruits);
+      updateCart(); // To show empty cart message initially
+    };
+  </script>
+</body>
+</html>

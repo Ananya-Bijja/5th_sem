@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Fruit Market</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      background: #28a745;
+      padding: 10px 20px;
+      color: white;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      list-style: none;
+      padding: 10px;
+    }
+
+    .dropdown-content li a {
+      color: black;
+      text-decoration: none;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 50px;
+      background: #f1f1f1;
+    }
+
+    /* Fruits Grid */
+    .fruits-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .fruit-card {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .fruit-card:hover {
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .fruit-card img {
+      max-width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .add-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 200px;
+      background: #f8f9fa;
+      padding: 15px;
+      height: 100%;
+    }
+
+    .sidebar select {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    /* Cart */
+    .cart-section {
+      padding: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 5px 0;
+      padding: 5px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .remove-btn {
+      background: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 3px 7px;
+      border-radius: 3px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 5px;
+      opacity: 0.9;
+      z-index: 1000;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #28a745;
+      color: white;
+      margin-top: 20px;
+    }
+
+    /* Layout fix */
+    .main-content {
+      margin-left: 220px;
+      /* space for sidebar */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">FruitMarket</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home </a></li>
+      <li class="dropdown">
+        <a href="#">Fruits</a>
+        <ul class="dropdown-content">
+          <li><a href="#" onclick="loadFruits('all')">All Fruits</a></li>
+          <li><a href="#" onclick="loadFruits('citrus')">Citrus</a></li>
+          <li><a href="#" onclick="loadFruits('berry')">Berries</a></li>
+          <li><a href="#" onclick="loadFruits('tropical')">Tropical</a></li>
+        </ul>
+      </li>
+      <li><a href="#cart">Cart</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>Sort & Filter</h3>
+    <label>Sort by:</label>
+    <select id="sortSelect">
+      <option value="">--Select--</option>
+      <option value="name">Name (A-Z)</option>
+      <option value="priceLow">Price Low to High</option>
+      <option value="priceHigh">Price High to Low</option>
+    </select>
+
+    <label>Filter by Type:</label>
+    <select id="filterSelect">
+      <option value="">All</option>
+      <option value="citrus">Citrus</option>
+      <option value="berry">Berry</option>
+      <option value="tropical">Tropical</option>
+    </select>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <h1>Welcome to the Online Fruit Market 🍎🍊🍌</h1>
+      <p>Fresh fruits delivered to your door.</p>
+    </section>
+
+    <!-- Fruits Grid -->
+    <section class="fruits-container" id="fruitsContainer"></section>
+
+    <!-- Cart -->
+    <section id="cart" class="cart-section">
+      <h2>Your Cart</h2>
+      <div id="cartItems"></div>
+      <div id="cartTotal"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <h2>Contact Us</h2>
+      <p>Email: support@fruitmarket.com</p>
+      <p>Phone: +91 9876543210</p>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Online Fruit Market</p>
+  </footer>
+
+  <script>
+    // Mock fruits data (replaces fruits.json)
+    const fruits = [
+      { id: 1, name: "Orange", type: "citrus", price: 50, rating: 4, image: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg", description: "Fresh and juicy oranges" },
+      { id: 2, name: "Strawberry", type: "berry", price: 120, rating: 5, image: "https://upload.wikimedia.org/wikipedia/commons/2/29/PerfectStrawberry.jpg", description: "Sweet strawberries" },
+      { id: 3, name: "Mango", type: "tropical", price: 80, rating: 5, image: "https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg", description: "King of fruits" },
+      { id: 4, name: "Banana", type: "tropical", price: 40, rating: 4, image: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg", description: "Energy booster" },
+      { id: 5, name: "Blueberry", type: "berry", price: 150, rating: 5, image: "https://upload.wikimedia.org/wikipedia/commons/0/05/Blueberries.jpg", description: "Antioxidant-rich berries" }
+    ];
+
+    let cart = [];
+
+    // Load fruits
+    function loadFruits(filterType = "all") {
+      let filtered = fruits;
+      if (filterType !== "all") {
+        filtered = fruits.filter(f => f.type === filterType);
+      }
+      renderFruits(filtered);
+    }
+
+    // Render fruits
+    function renderFruits(list) {
+      const container = document.getElementById("fruitsContainer");
+      container.innerHTML = "";
+      list.forEach(fruit => {
+        const card = document.createElement("div");
+        card.className = "fruit-card";
+        card.innerHTML = `
+          <img src="${fruit.image}" alt="${fruit.name}">
+          <h4>${fruit.name}</h4>
+          <p>Type: ${fruit.type}</p>
+          <p>₹${fruit.price}</p>
+          <p>${"⭐".repeat(fruit.rating)}</p>
+          <button class="add-btn" onclick="addToCart(${fruit.id})">Add to Cart</button>`;
+        container.appendChild(card);
+      });
+    }
+
+    // Add to cart
+    function addToCart(id) {
+      const fruit = fruits.find(f => f.id === id);
+      cart.push(fruit);
+      renderCart();
+      showToast(`${fruit.name} added to cart`);
+    }
+
+    // Render cart
+    function renderCart() {
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += item.price;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <span>${item.name} - ₹${item.price}</span>
+          <button class="remove-btn" onclick="removeFromCart(${i})">Remove</button>
+        `;
+        cartItems.appendChild(div);
+      });
+      cartTotal.textContent = `Total: ₹${total}`;
+    }
+
+    // Remove from cart
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    // Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Sorting/filtering
+    function applyFiltersSort() {
+      let filtered = [...fruits];
+      const sortVal = document.getElementById("sortSelect").value;
+      const filterVal = document.getElementById("filterSelect").value;
+      if (filterVal) filtered = filtered.filter(f => f.type === filterVal);
+
+      if (sortVal === "name") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortVal === "priceLow") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === "priceHigh") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+      renderFruits(filtered);
+    }
+
+    // Event listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      loadFruits();
+      document.getElementById("sortSelect").addEventListener("change", applyFiltersSort);
+      document.getElementById("filterSelect").addEventListener("change", applyFiltersSort);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,418 @@
+1. Which of the following is not a characteristic of recursion
+a) A function calls itself
+b) A stopping condition exists
+c) It always improves performance
+d) The problem size reduces with each call
+
+Answer: c
+
+Explanation: Recursion does not always improve performance due to stack overhead.
+
+
+2. Which type of recursion does the following represent?
+
+public void example(int n) {
+        if (n > 0) {
+            example(n - 1);
+            System.out.println(n);
+        }
+}
+
+a) Tail recursion
+b) Head recursion
+c) Tree recursion
+d) Indirect recursion
+
+Answer: b
+
+Explanation: Recursive call happens before other statements (head recursion).
+
+
+3. Which of the following is an example of tree recursion?
+
+a) Computing factorial
+b) Computing nth Fibonacci number using naive recursion
+c) Linear search
+d) Reversing a string
+
+Answer: b
+
+Explanation: Each call spawns two recursive calls.
+
+4. What is the output of this function call: f(4)?
+
+public void f(int n) {
+        if (n == 0) {
+            return;
+        }
+        f(n - 1);
+        f(n - 1);
+        System.out.println(n);
+}
+
+a) 1 2 3 4
+b) Many repetitions of numbers
+c) No output
+d) Error
+Answer: b
+
+Explanation: Tree recursion prints multiple times for each call.
+
+5. Which recursion type is being used in this snippet?
+
+public void f(int n) {
+        if (n == 0) return;
+        g(n - 1);
+}
+
+public void g(int n) {
+        if (n == 0) return;
+        f(n - 1);
+}
+
+
+a) Direct recursion
+b) Indirect recursion
+c) Tail recursion
+d) Head recursion
+
+Answer: b
+
+Explanation: f() calls g(), which calls f().
+
+6. The major drawback of recursion compared to iteration is:
+
+a) Readability
+b) Memory usage due to call stack
+c) Ability to solve problems
+d) None
+
+Answer: b
+
+Explanation: Recursion uses more stack space.
+
+7. Which of the following CANNOT always be converted to iteration without extra data structures?
+
+a) Head recursion
+b) Tree recursion
+c) Tail recursion
+d) Linear recursion
+
+Answer: b
+
+Explanation: Tree recursion may need additional data structures to simulate.
+
+8. What happens if the base case is missing in a recursive function?
+
+a) Infinite recursion and stack overflow
+b) Program runs faster
+c) Output is always correct
+d) None of these
+
+Answer: a
+
+Explanation: Without a base case, the recursion never stops.
+
+
+9. What is the time complexity of the naive recursive Fibonacci function?
+
+a) O(n)
+b) O(log n)
+c) O(2^n)
+d) O(n^2)
+
+Answer: c
+
+Explanation: Each call branches to two calls, leading to exponential growth.
+
+10. Which recursive approach can reduce the time complexity of Fibonacci to O(n)?
+
+a) Using global variable
+b) Tail recursion
+c) Memoization (caching)
+d) Printing in each call
+
+Answer: c
+
+Explanation: Memoization avoids recalculating overlapping subproblems.
+
+11. Which value will fib(5) return in a standard 0-based Fibonacci recursive function?
+
+a) 3
+b) 5
+c) 8
+d) 13
+
+Answer: b
+
+Explanation: Sequence: 0, 1, 1, 2, 3, 5 (fib(5) = 5).
+
+12. Given this code, how many times is fib(2) computed when calling fib(5)?
+
+public int fib(int n) {
+        if (n <= 1) return n;
+        return fib(n - 1) + fib(n - 2);
+}
+
+a) 1
+b) 2
+c) 3
+d) 5
+
+Answer: c
+
+Explanation: Tracing the calls, fib(2) is called 3 times.
+
+13. What is a risk of naive recursion for Fibonacci with large n?
+
+a) Stack overflow
+b) Redundant computation
+c) Both a and b
+d) Neither a nor b
+
+Answer: c
+
+Explanation: Both issues occur.
+
+
+14. Which recurrence best models the "climbing stairs" problem if you can climb 1 or 2 stairs at a time?
+
+a) f(n) = f(n-1) + f(n-2)
+b) f(n) = f(n-1) + 1
+c) f(n) = f(n-2) + 2
+d) f(n) = f(n-1)
+
+Answer: a
+
+Explanation: You can reach step n from n-1 or n-2.
+
+15. How many distinct ways are there to climb 4 stairs (1 or 2 at a time)?
+
+a) 3
+b) 5
+c) 8
+d) 4
+
+Answer: b
+
+Explanation: Ways: [1,1,1,1], [1,2,1], [2,1,1], [1,1,2], [2,2].
+
+16. If you can take 1, 3, or 5 steps at a time, what is the recurrence relation for total ways?
+
+a) f(n) = f(n-1) + f(n-3) + f(n-5)
+b) f(n) = f(n-1) + f(n-2) + f(n-3)
+c) f(n) = f(n-1) * f(n-3) * f(n-5)
+d) f(n) = max(f(n-1), f(n-3), f(n-5))
+
+Answer: a
+
+Explanation: Each step size is allowed.
+
+17. What will be the output of climb(0) for the classic recursive climbing stairs function?
+
+a) 0
+b) 1
+c) Error
+d) Depends on implementation
+
+Answer: b
+
+Explanation: By definition, one way to stay at the bottom (do nothing).
+
+18. For "climbing stairs" with recursion, why is memoization useful?
+
+a) To avoid repeated calculation of the same step count
+b) To increase recursion depth
+c) To change base cases
+d) To print the sequence
+
+Answer: a
+
+Explanation: Same subproblems are solved multiple times.
+
+
+19. What is the base case for recursively reversing a string?
+
+a) When the string is empty or has length 1
+b) When the string contains only numbers
+c) When the string starts with 'a'
+d) When the string is palindrome
+
+Answer: a
+
+Explanation: Can't break down an empty or single char string further.
+
+
+20. What is a major risk in recursive string reversal in languages with immutable strings?
+
+a) Infinite loop
+b) Stack overflow for large strings
+c) Faster execution
+d) None
+
+Answer: b
+
+Explanation: Deep recursion may cause stack overflow.
+
+21. What is the stopping condition for checking a happy number recursively?
+
+a) When the number is negative
+b) When the number equals 1 or loops forever
+c) When the number is even
+d) When the number is prime
+
+Answer: b
+
+Explanation: 1 means happy, loops mean unhappy.
+
+22. If you reach the number 4 while checking for a happy number, what does it imply?
+
+a) The number is happy
+b) The number is prime
+c) The sequence is in a loop (unhappy number)
+d) The number is 4
+
+Answer: c
+
+Explanation: All unhappy numbers eventually reach a cycle involving 4.
+
+23. How do you efficiently avoid infinite loops in a recursive happy number check?
+
+a) Use a set to track seen numbers
+b) Limit recursion depth to 10
+c) Use a stack
+d) Use a queue
+
+Answer: a
+
+Explanation: Detects repeats (cycles).
+
+24. Is 116 a happy number?
+
+a) Yes
+b) No
+
+Answer: b
+
+
+25. Which of the following is a base case in happy number recursion?
+
+a) n == 1
+b) n == 0
+c) n == 9
+d) n == 2
+
+Answer: a
+
+Explanation: If n == 1, the number is happy.
+
+
+26. Which recursion is the Euclidean algorithm an example of?
+
+a) Head recursion
+b) Tail recursion
+c) Indirect recursion
+d) Tree recursion
+
+Answer: b
+
+Explanation: Only the recursive call is returned.
+
+27. What is the base case for GCD recursion using the Euclidean algorithm?
+
+a) When a == b
+b) When b == 0
+c) When a == 1
+d) When a == 0
+
+Answer: b
+
+Explanation: GCD(a,0) = a.
+
+28. What will be the result of gcd(270, 192) using recursion?
+
+a) 6
+b) 12
+c) 18
+d) 24
+
+Answer: b
+
+Explanation: 270%192=78; 192%78=36; 78%36=6; 36%6=0 ⇒ GCD=6
+
+29. What is the maximum recursion depth for the Euclidean GCD of two n-digit numbers?
+
+a) O(n)
+b) O(log n)
+c) O(n^2)
+d) O(1)
+
+Answer: b
+
+Explanation: Each step reduces the size quickly.
+
+30. What happens if the order of arguments in gcd is swapped (gcd(a, b) vs gcd(b, a))?
+
+a) Result may change
+b) Result is always the same
+c) Sometimes same
+d) Only for even numbers
+
+Answer: b
+
+Explanation: GCD is commutative.
+
+31. What is a strobogrammatic number?
+
+a) Same when rotated 180 degrees
+b) Palindrome
+c) Prime
+d) Odd
+
+Answer: a
+
+Explanation: 69, 88, 818, etc.
+
+32. Which digits are strobogrammatic in themselves?
+
+a) 1, 6, 8, 9, 0
+b) 1, 8, 0
+c) 2, 5
+d) 6, 9
+
+Answer: b
+
+Explanation: 0, 1, 8 remain unchanged.
+
+33. In the recursive construction of strobogrammatic numbers of length n, what is the base case when n=0?
+
+a) Return [""]
+b) Return ["0"]
+c) Return []
+d) Return None
+
+Answer: a
+
+Explanation: For n=0, the only “middle” is an empty string.
+
+34. Which pairings are valid in constructing strobogrammatic numbers?
+
+a) (6,9), (9,6), (1,1), (8,8), (0,0)
+b) (1,8), (8,1), (6,9)
+c) (2,2), (5,5)
+d) (3,3), (7,7)
+
+Answer: a
+
+Explanation: Only these produce strobogrammatic numbers.
+
+35. What is the recursive step for generating n-length strobogrammatic numbers from n-2 length numbers?
+
+a) Add valid pairs to each side of every n-2 solution
+b) Concatenate "0" to the result
+c) Insert pairs only at the beginning
+d) None of these
+
+Answer: a
+
+Explanation: Build outwards by adding pairs.

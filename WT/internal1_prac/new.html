@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Fruit Market</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; padding: 0; }
+    header { background: green; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 22px; }
+    header .cart { background: red; padding: 5px 10px; border-radius: 15px; font-size: 14px; }
+    main { display: flex; padding: 20px; gap: 20px; }
+    .sidebar { width: 200px; background: white; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+    .products { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+    .card { background: white; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; text-align: center; padding: 10px; }
+    .card img { width: 100%; height: 150px; object-fit: cover; }
+    .card h3 { margin: 10px 0 5px; font-size: 18px; }
+    .card p { margin: 5px 0; font-size: 14px; }
+    .btn { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-add { background: green; color: white; margin-top: 5px; }
+    .btn-remove { background: red; color: white; font-size: 12px; }
+    .rating span { cursor: pointer; font-size: 18px; color: #ccc; }
+    .rating .active { color: gold; }
+    .like { cursor: pointer; font-size: 14px; }
+    .cart-section { margin: 20px; background: white; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+    .cart-section table { width: 100%; border-collapse: collapse; }
+    .cart-section th, .cart-section td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: green; color: white; padding: 10px 20px; border-radius: 5px; display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍎 Fruit Market</h1>
+    <div>🛒 Cart <span id="cart-count" class="cart">0</span></div>
+  </header>
+
+  <main>
+    <div class="sidebar">
+      <h3>Sort & Filter</h3>
+      <label>Sort by</label>
+      <select id="sort-options">
+        <option value="">None</option>
+        <option value="name">Name (A-Z)</option>
+        <option value="low-high">Price (Low-High)</option>
+        <option value="high-low">Price (High-Low)</option>
+      </select>
+      <br><br>
+      <label>Filter by Type</label>
+      <select id="filter-options">
+        <option value="all">All</option>
+        <option value="Berry">Berry</option>
+        <option value="Tropical">Tropical</option>
+        <option value="Stone Fruit">Stone Fruit</option>
+        <option value="Exotic">Exotic</option>
+        <option value="Melon">Melon</option>
+      </select>
+    </div>
+
+    <div class="products" id="fruits-container"></div>
+  </main>
+
+  <div class="cart-section">
+    <h2>🛒 Cart</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fruit</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items"></tbody>
+    </table>
+    <h3 style="text-align:right;">Total: ₹<span id="cart-total">0</span></h3>
+  </div>
+
+  <div class="toast" id="toast">Item added to cart!</div>
+
+  <script>
+    let fruits = [
+      { name: "Apple", price: 50, type: "Stone Fruit", desc: "Fresh and juicy apples.", img: "https://via.placeholder.com/200" },
+      { name: "Banana", price: 20, type: "Tropical", desc: "Sweet ripe bananas.", img: "https://via.placeholder.com/200" },
+      { name: "Mango", price: 80, type: "Tropical", desc: "Delicious mangoes.", img: "https://via.placeholder.com/200" },
+      { name: "Strawberry", price: 100, type: "Berry", desc: "Fresh red strawberries.", img: "https://via.placeholder.com/200" }
+    ];
+    let cart = [];
+
+    function displayFruits(list) {
+      const container = document.getElementById("fruits-container");
+      container.innerHTML = "";
+      list.forEach((fruit, i) => {
+        container.innerHTML += `
+          <div class="card">
+            <img src="${fruit.img}" alt="${fruit.name}">
+            <h3>${fruit.name}</h3>
+            <p>${fruit.type}</p>
+            <p>₹${fruit.price}</p>
+            <p>${fruit.desc}</p>
+            <div class="rating" data-index="${i}">
+              ${[1,2,3,4,5].map(star => `<span data-star="${star}">☆</span>`).join("")}
+            </div>
+            <p class="like" onclick="likeFruit(${i})">❤️ <span id="like-${i}">0</span></p>
+            <button class="btn btn-add" onclick="addToCart(${i})">Add to Cart</button>
+          </div>
+        `;
+      });
+
+      document.querySelectorAll(".rating span").forEach(star => {
+        star.addEventListener("click", function() {
+          let parent = this.parentElement;
+          let selected = parseInt(this.dataset.star);
+          parent.querySelectorAll("span").forEach((s, idx) => {
+            s.textContent = (idx < selected) ? "★" : "☆";
+            s.classList.toggle("active", idx < selected);
+          });
+        });
+      });
+    }
+
+    function likeFruit(i) {
+      const likeSpan = document.getElementById(`like-${i}`);
+      likeSpan.textContent = parseInt(likeSpan.textContent) + 1;
+    }
+
+    function addToCart(i) {
+      let item = cart.find(f => f.name === fruits[i].name);
+      if (item) item.qty++;
+      else cart.push({...fruits[i], qty: 1});
+      updateCart();
+      showToast();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+      const cartCount = document.getElementById("cart-count");
+      cartItems.innerHTML = "";
+      let total = 0, count = 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<tr><td colspan="5">Cart is empty</td></tr>`;
+      } else {
+        cart.forEach((item, idx) => {
+          total += item.price * item.qty;
+          count += item.qty;
+          cartItems.innerHTML += `
+            <tr>
+              <td>${item.name}</td>
+              <td>
+                <button onclick="changeQty(${idx}, -1)">-</button>
+                ${item.qty}
+                <button onclick="changeQty(${idx}, 1)">+</button>
+              </td>
+              <td>₹${item.price}</td>
+              <td>₹${item.price * item.qty}</td>
+              <td><button class="btn-remove" onclick="removeFromCart(${idx})">Remove</button></td>
+            </tr>
+          `;
+        });
+      }
+      cartTotal.textContent = total;
+      cartCount.textContent = count;
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCart();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      updateCart();
+    }
+
+    function applySortAndFilter() {
+      let filtered = [...fruits];
+      const filter = document.getElementById("filter-options").value;
+      if (filter !== "all") filtered = filtered.filter(f => f.type === filter);
+      const sort = document.getElementById("sort-options").value;
+      if (sort === "name") filtered.sort((a,b) => a.name.localeCompare(b.name));
+      if (sort === "low-high") filtered.sort((a,b) => a.price - b.price);
+      if (sort === "high-low") filtered.sort((a,b) => b.price - a.price);
+      displayFruits(filtered);
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      setTimeout(() => toast.style.display = "none", 1500);
+    }
+
+    document.getElementById("sort-options").addEventListener("change", applySortAndFilter);
+    document.getElementById("filter-options").addEventListener("change", applySortAndFilter);
+
+    window.onload = () => displayFruits(fruits);
+  </script>
+
+</body>
+</html>

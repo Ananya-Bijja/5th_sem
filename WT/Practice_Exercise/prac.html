@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart Boilerplate</title>
+  <style>
+    .item {
+      display: inline-block;
+      margin: 20px;
+      text-align: center;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    img {
+      width: 150px;
+      height: 150px;
+    }
+    #cart {
+      margin-top: 30px;
+      border-collapse: collapse;
+      width: 90%;
+    }
+    #cart th, #cart td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    .cart-img {
+      width: 60px;
+      height: 60px;
+    }
+    #sort-select, #filter-select {
+      margin: 10px;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Product List</h2>
+
+<!-- 🔽 Dropdowns to Sort and Filter -->
+<label for="sort-select">Sort by:</label>
+<select id="sort-select" onchange="sortProducts()">
+  <option value="default">-- Select --</option>
+  <option value="name">Name (A-Z)</option>
+  <option value="price-asc">Price (Low to High)</option>
+  <option value="price-desc">Price (High to Low)</option>
+</select>
+
+<label for="filter-select">Filter by Brand:</label>
+<select id="filter-select" onchange="filterProducts()">
+  <option value="all">All Brands</option>
+  <option value="Apple">Apple</option>
+  <option value="Banana">Banana</option>
+  <option value="Mango">Mango</option>
+</select>
+
+<div id="product-list">
+  <!-- Product cards will be rendered here -->
+</div>
+
+<h2>🛒 Cart</h2>
+<table id="cart">
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Quantity</th>
+      <th>Cost (Each)</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="cart-body">
+    <!-- Cart rows will be rendered here -->
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3"><strong>Total Amount</strong></td>
+      <td colspan="2" id="total-cost">₹0</td>
+    </tr>
+  </tfoot>
+</table>
+
+<script>
+  // 🔧 Function placeholders (you can implement them later)
+  const products=[
+    { name: "Apple", cost: 50, brand: "Apple" },
+    { name: "Banana", cost: 20, brand: "Banana" },
+    { name: "Mango", cost: 70, brand: "Mango" }
+  ]
+
+  const imageMap={
+    "Apple": "APPLE.jpeg",
+    "Banana": "banana.jpeg",
+    "Mango": "mango.jpeg"
+  }
+  const cartItems=[];
+  const product=document.getElementById("product-list");
+  function renderProducts() {
+    // Render product list
+    product.innerHTML="";
+    products.forEach((pro,index)=>{
+        const div=document.createElement("div");
+
+        div.className="item";
+        div.innerHTML=
+        `
+        <img src="${imageMap[pro.name]}" alt="${pro.name}">
+        <p><strong>Brand: "${pro.brand}"<strong></p>
+        <button onclick="addToCart(${index})">Add to cart</button>
+
+        `;
+        product.appendChild(div)
+    })
+
+    
+  }
+  function sortProducts() {
+    // Sorting logic here
+    const sortValue=document.getElementById("sort-select").value;
+    if(sortValue=="name"){
+        products.sort((a,b)=>a.name.localeCompare(b.name));
+    }
+    else if(sortValue=="price-asc"){
+        products.sort((a,b)=>a.cost-b.cost);
+    }
+    else if (sortValue === "price-desc") {
+      products.sort((a, b) => b.cost - a.cost);
+    }
+    renderProducts();
+  }
+
+  function filterProducts() {
+    // Filtering logic here
+    const filterValue=document.getElementById("filter-select").value;
+    if(filterValue=="all"){
+        renderProducts();
+    }
+    else{
+        const filteredProducts=products.filter((product)=>product.brand==filterValue);
+        renderFilteredProducts(filteredProducts);
+    }
+  }
+
+  
+
+  function renderFilteredProducts(filteredProducts) {
+    // Render product list
+    product.innerHTML="";
+    filteredProducts.forEach((pro,index)=>{
+        const div=document.createElement("div");
+
+        div.className="item";
+        div.innerHTML=
+        `
+        <img src="${imageMap[pro.name]}" alt="${pro.name}">
+        <p><strong>Brand: "${pro.brand}"<strong></p>
+        <button onclick="addToCart(${index})">Add to cart</button>
+
+        `;
+        product.appendChild(div)
+    })
+
+    
+  }
+
+  function addToCart(index) {
+    // Add item to cart
+    const product=products[index];
+    const existingItem=cartItems.find(item=>item.name==product.name);
+    if(existingItem){
+        existingItem.quantity+=1;
+    }
+    else{
+        cartItems.push({name:product.name, cost: product.cost, quantity: 1})
+    }
+    renderCart()
+  }
+
+  function renderCart() {
+    // Display cart contents
+    const cartBody=document.getElementById("cart-body");
+    const totalCost=document.getElementById("total-cost");
+
+    cartBody.innerHTML="";
+    let total=0;
+
+    cartItems.forEach((item,index)=>{
+        const row=document.createElement("tr");
+        const itemTotal=item.quantity*item.cost;
+        total+=itemTotal;
+        const image=imageMap[item.name]||" ";
+
+        row.innerHTML=`
+        <td><img src="${image}" alt="hehe"></td>
+        <td>${item.quantity}</td>
+        <td>₹${item.cost}</td>
+        <td>₹${itemTotal}</td>
+        <td><button onclick="removeFromCart(${index})">Remove</button></td>
+        `;
+
+        cartBody.appendChild(row);
+    })
+    totalCost.innerText=total;
+  }
+
+  function removeFromCart(index) {
+    // Remove item from cart
+    if (cartItems[index].quantity > 1) {
+      cartItems[index].quantity -= 1;
+    } else {
+      cartItems.splice(index, 1);
+    }
+    renderCart();
+  }
+
+  // Optional: initial render call
+  renderProducts();
+</script>
+
+</body>
+</html>

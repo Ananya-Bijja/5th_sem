@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShoeCartel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">ShoeCartel</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#bag">Bag</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Flex Layout for Sidebar and Gallery -->
+  <div class="main-flex-container">
+    <!-- Sidebar: Filter Controls -->
+    <aside class="sidebar">
+      <h3>Sort & Filter</h3>
+      <div class="filter-group">
+        <label>Sort by Price</label>
+        <select id="sortPrice">
+          <option value="">-- Select --</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Filter by Brand</label>
+        <select id="filterBrand">
+          <option value="">All Brands</option>
+          <option value="Tiger">Tiger</option>
+          <option value="US">US</option>
+        </select>
+      </div>
+      <button id="clearFilters" class="clear-btn">Clear Filters</button>
+    </aside>
+
+    <!-- Gallery -->
+    <div class="gallery" id="gallery">
+      <div class="row" id="galleryRow1"></div>
+      <div class="row" id="galleryRow2"></div>
+    </div>
+  </div>
+
+  <!-- Large Image Section -->
+  <div class="large-image-container">
+    <img id="largeShoe" src="images/Tiger13.jpg" alt="Featured Shoe">
+    <br>
+    <button id="toggleLargeImgBtn">Hide Image</button>
+  </div>
+
+  <!-- Bag Section -->
+  <div id="bag" class="bag-section">
+    <h2>Your Bag</h2>
+    <div id="bagSummary" class="bag-summary"></div>
+    <div id="bagList"></div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <h2>Store Locator</h2>
+    <label for="citySelect">Choose a city:</label>
+    <select id="citySelect">
+      <option value="">--Select City--</option>
+      <option value="Mumbai">Mumbai</option>
+      <option value="Delhi">Delhi</option>
+      <option value="Bangalore">Bangalore</option>
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Chennai">Chennai</option>
+      <option value="Kolkata">Kolkata</option>
+      <option value="Ahmedabad">Ahmedabad</option>
+      <option value="Pune">Pune</option>
+    </select>
+    <div id="addressDisplay" class="address-display"></div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <label for="userName">Name:</label>
+      <input type="text" id="userName" required>
+      <label for="userMobile">Mobile Number:</label>
+      <input type="text" id="userMobile" required pattern="\d{10}" maxlength="10">
+      <button type="submit">Submit</button>
+    </form>
+    <div id="contactDetails"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 ShoeCartel. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const products = [
+      { imgId: "img1", name: "Tiger Classic", price: 12000, brand: "Tiger", hover: "images/Tiger8.jpg", img: "images/Tiger7.jpg" },
+      { imgId: "img2", name: "Tiger Urban", price: 15000, brand: "Tiger", hover: "images/Tiger10.jpg", img: "images/Tiger9.jpg" },
+      { imgId: "img3", name: "Tiger Elite", price: 18000, brand: "Tiger", hover: "images/Tiger12.jpg", img: "images/Tiger11.jpg" },
+      { imgId: "img4", name: "US Stepper", price: 11000, brand: "US", hover: "images/US_Shoe2.jpg", img: "images/US_Shoe1.jpg" },
+      { imgId: "img5", name: "US Runner", price: 14500, brand: "US", hover: "images/US_Shoe4.jpg", img: "images/US_Shoe3.jpg" },
+      { imgId: "img6", name: "US Pro", price: 9000, brand: "US", hover: "images/US_Shoe6.jpg", img: "images/US_Shoe5.jpg" }
+    ];
+
+    let currentProducts = [...products];
+    let bag = [];
+
+    function renderGallery(list) {
+      document.getElementById('galleryRow1').innerHTML = "";
+      document.getElementById('galleryRow2').innerHTML = "";
+
+      list.forEach((product, i) => {
+        const imgElem = document.createElement("img");
+        imgElem.id = product.imgId;
+        imgElem.src = product.img;
+        imgElem.alt = product.name;
+
+        const cardDiv = document.createElement("div");
+        cardDiv.className = "product-card";
+        cardDiv.appendChild(imgElem);
+
+        imgElem.addEventListener("mouseover", () => imgElem.src = product.hover);
+        imgElem.addEventListener("mouseout", () => imgElem.src = product.img);
+
+        const names = document.createElement("div");
+        names.innerHTML = <p><strong>${product.name}</strong></p><p>₹${product.price}</p>;
+        cardDiv.appendChild(names);
+
+        const btn = document.createElement("button");
+        btn.textContent = "Add To bag";
+        btn.className = "add-btn";
+        cardDiv.appendChild(btn);
+
+        btn.addEventListener("click", () => {
+          const existing = bag.find(item => item.name === product.name);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            bag.push({ 
+              name: product.name, 
+              price: product.price, 
+              qty: 1,
+              img: product.img 
+            });
+          }
+          renderBag();
+        });
+
+        (i < 3 ? galleryRow1 : galleryRow2).appendChild(cardDiv);
+      });
+    }
+
+    function applyFiltersSort() {
+      const sort = document.getElementById("sortPrice").value;
+      const brand = document.getElementById("filterBrand").value;
+
+      let filtered = [...products];
+
+      if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+
+      if (brand !== "") {
+        filtered = filtered.filter(item => item.brand === brand);
+      }
+
+      renderGallery(filtered);
+    }
+
+    document.getElementById("sortPrice").addEventListener("change", applyFiltersSort);
+    document.getElementById("filterBrand").addEventListener("change", applyFiltersSort);
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      document.getElementById("sortPrice").value = "";
+      document.getElementById("filterBrand").value = "";
+      applyFiltersSort();
+    });
+
+    function renderBag() {
+      const bagList = document.getElementById('bagList');
+      const bagSummary = document.getElementById('bagSummary');
+      bagList.innerHTML = "";
+
+      if (bag.length === 0) {
+        bagSummary.innerHTML = "";
+        bagList.textContent = "Your bag is empty";
+        return;
+      }
+
+      // First show the total summary at the top
+      bagSummary.innerHTML = <p>Total Items: ${bag.reduce((sum, item) => sum + item.qty, 0)} | Total Price: ₹${bag.reduce((sum, item) => sum + item.qty * item.price, 0)}</p>;
+
+      // Then show each item
+      bag.forEach((item, index) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "bag-item";
+        itemDiv.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover;">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>${item.name}</span>
+            <span>Quantity: ${item.qty}</span>
+            <span>₹${item.price}</span>
+            <button class="remove-btn" data-idx="${index}" style="color: #666;">Remove One</button>
+          </div>
+        `;
+        bagList.appendChild(itemDiv);
+      });
+    }
+
+    document.getElementById('bagList').addEventListener('click', function (e) {
+      if (e.target.classList.contains('remove-btn')) {
+        const idx = parseInt(e.target.getAttribute('data-idx'));
+        if (bag[idx].qty > 1) {
+          bag[idx].qty -= 1;
+        } else {
+          bag.splice(idx, 1);
+        }
+        renderBag();
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const mobile = document.getElementById('userMobile').value.trim();
+
+      if (!name || !mobile.match(/^\d{10}$/)) {
+        alert("Please enter a valid name and 10-digit mobile number.");
+        return;
+      }
+
+      const entry = document.createElement("div");
+      entry.className = "contact-entry";
+      entry.innerHTML = <p><strong>Name:</strong> ${name}</p><p><strong>Mobile:</strong> ${mobile}</p>;
+      document.getElementById("contactDetails").appendChild(entry);
+
+      this.reset();
+    });
+
+    document.getElementById('citySelect').addEventListener('change', function () {
+      const city = this.value;
+      const addresses = {
+        Mumbai: ["Shop 11, Fashion Mall, Andheri West, Mumbai - 400053"],
+        Delhi: ["Plot 21, Connaught Place, New Delhi - 110001"],
+        Bangalore: ["UB City, Vittal Mallya Road, Bangalore - 560001"],
+        Hyderabad: ["GVK One Mall, Banjara Hills, Hyderabad - 500034"],
+        Chennai: ["Phoenix Marketcity, Velachery, Chennai - 600042"],
+        Kolkata: ["South City Mall, Prince Anwar Shah Rd, Kolkata - 700068"],
+        Ahmedabad: ["Ahmedabad One Mall, Vastrapur, Ahmedabad - 380015"],
+        Pune: ["Phoenix Marketcity, Viman Nagar, Pune - 411014"]
+      };
+      document.getElementById("addressDisplay").innerHTML = city ?
+        <p><b>Store Address:</b></p><p>${addresses[city]}</p> : "";
+    });
+
+    const largeImg = document.getElementById('largeShoe');
+    const toggleBtn = document.getElementById('toggleLargeImgBtn');
+    toggleBtn.addEventListener('click', function () {
+      if (largeImg.style.visibility === "hidden") {
+        largeImg.style.visibility = "visible";
+        toggleBtn.textContent = "Hide Image";
+      } else {
+        largeImg.style.visibility = "hidden";
+        toggleBtn.textContent = "Show Image";
+      }
+    });
+    
+    renderGallery(currentProducts);
+    renderBag();
+  </script>
+</body>
+</html>

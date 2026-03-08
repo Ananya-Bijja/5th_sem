@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Show and Hide Image</title>
+  <style>
+    #myImage {
+      width: 300px;
+      height: auto;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Show/Hide Image Using JavaScript</h2>
+
+  <button onclick="showImage()">Show Image</button>
+  <button onclick="hideImage()">Hide Image</button>
+
+  <br>
+  <img id="myImage" src="https://via.placeholder.com/300" alt="Sample Image">
+
+  <script>
+    function showImage() {
+      document.getElementById("myImage").style.display = "block";
+    }
+
+    function hideImage() {
+      document.getElementById("myImage").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

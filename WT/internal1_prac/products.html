@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8f9fa; font-family: Poppins, sans-serif; }
+    .fruit-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .fruit-card:hover { transform:translateY(-5px); box-shadow:0 6px 12px rgba(0,0,0,.1); }
+    .flip-card { perspective:1000px; height:200px; }
+    .flip-card-inner { position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d; }
+    .flip-card:hover .flip-card-inner { transform:rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:10px; overflow:hidden;
+    }
+    .flip-card-front img { width:100%; height:100%; object-fit:cover; }
+    .flip-card-back { background:#ffecb3; color:#333; transform:rotateY(180deg); display:flex; align-items:center; justify-content:center; padding:10px; }
+  </style>
+</head>
+<body>
+  <div class="container text-center my-4">
+    <h1 id="page-title" class="fw-bold">Fruits</h1>
+    <p class="text-muted">Freshly picked just for you 🍇🍊🥭</p>
+  </div>
+
+  <div class="container">
+    <div class="row" id="fruits-container"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Same fruits array as index.html
+    const fruits = [
+      { name:"Apple", type:"Stone Fruit", price:50, desc:"Crisp and sweet", img:"https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&q=80&w=500" },
+      { name:"Avocado", type:"Exotic", price:95, desc:"Creamy and rich", img:"https://images.unsplash.com/photo-1525381992525-168d6c757a3e?auto=format&fit=crop&q=80&w=500" },
+      { name:"Banana", type:"Tropical", price:20, desc:"A great source of potassium", img:"https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&q=80&w=500" },
+      { name:"Blueberry", type:"Berry", price:120, desc:"Rich in antioxidants", img:"https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&q=80&w=500" },
+      { name:"Cantaloupe", type:"Melon", price:60, desc:"Juicy summer melon", img:"https://images.unsplash.com/photo-1571575239976-181827c148a0?auto=format&fit=crop&q=80&w=500" },
+      { name:"Cherry", type:"Stone Fruit", price:180, desc:"Sweet and tart", img:"https://images.unsplash.com/photo-1528820352003-936a2b85239e?auto=format&fit=crop&q=80&w=500" },
+      { name:"Grapes", type:"Berry", price:70, desc:"Perfect snack", img:"https://images.unsplash.com/photo-1537952089254-25d21a248f3b?auto=format&fit=crop&q=80&w=500" },
+      { name:"Guava", type:"Tropical", price:55, desc:"Rich in vitamin C", img:"https://images.unsplash.com/photo-1616875042459-19b884d6af35?auto=format&fit=crop&q=80&w=500" }
+    ];
+
+    // Helper: read ?type= from URL
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    function displayFruits(list) {
+      const container = document.getElementById("fruits-container");
+      container.innerHTML = "";
+      list.forEach(fruit => {
+        container.innerHTML += `
+          <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card fruit-card h-100">
+              <div class="flip-card">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front"><img src="${fruit.img}" alt="${fruit.name}"></div>
+                  <div class="flip-card-back"><p>${fruit.desc}</p></div>
+                </div>
+              </div>
+              <div class="card-body text-center">
+                <h5 class="fw-bold">${fruit.name}</h5>
+                <p class="text-muted small">${fruit.type}</p>
+                <p class="fw-bold text-success">₹${fruit.price}</p>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
+    window.onload = () => {
+      const type = getQueryParam("type");
+      let filtered = fruits;
+      if (type && type.toLowerCase() !== "all") {
+        filtered = fruits.filter(f => f.type.toLowerCase() === type.toLowerCase());
+        document.getElementById("page-title").textContent = `${type} Fruits`;
+      } else {
+        document.getElementById("page-title").textContent = "All Fruits";
+      }
+      displayFruits(filtered);
+    };
+  </script>
+</body>
+</html>

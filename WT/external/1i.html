@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,th,td{
+            border: solid 2px ;
+            border-collapse: collapse;
+            padding: 6px
+        }
+    </style>
+</head>
+<body>
+    <input type="button" onclick="createTable()" value="create table">
+    <div id="show">
+
+    </div>
+    <script>
+        function createTable(){
+            fetch("s1.json")
+            .then(res=>res.json())
+            .then(data=>{
+                let student=data.student;
+
+                let table=document.createElement("table");
+
+                let columns=Object.keys(student[0]);
+
+                let headerRow=table.insertRow();
+
+                columns.forEach(col=>{
+                    let th=document.createElement("th");
+                    th.textContent=col;
+                    headerRow.appendChild(th);
+                })
+
+                student.forEach(s=>{
+                    let newRow=table.insertRow();
+                    columns.forEach(col=>{
+                        let cell=newRow.insertCell();
+                        cell.textContent=s[col];
+                        
+                    })
+                    //table.appendChild(newRow);
+                })
+
+                let output=document.getElementById("show");
+                output.innerHTML="";
+                output.appendChild(table)
+            })
+
+        }
+    </script>
+</body>
+</html>

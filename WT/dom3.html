@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="myBtn"> CLICK ME!</button>
+    <script>
+        const btn=document.getElementById("myBtn");
+        btn.addEventListener('mouseover',()=>{
+            console.log("on the mouse");
+        })
+        btn.addEventListener('mouseout',()=>{
+            console.log("off the mouse");
+        })
+    </script>
+</body>
+</html>

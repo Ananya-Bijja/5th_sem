@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DOM Manipulation & Event Handling Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 30px;
+    }
+
+    img.swap {
+      width: 150px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #scrollText {
+      white-space: nowrap;
+      overflow: hidden;
+      width: 100%;
+      border: 1px solid #000;
+    }
+
+    #scrollContent {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 10s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    .product {
+      margin-bottom: 10px;
+    }
+
+    .cart {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px dashed #666;
+    }
+
+    input, select, textarea, button {
+      display: block;
+      margin: 8px 0;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧪 DOM Manipulation & Event Handling Test</h1>
+
+  <!-- Task 1: Image Swap -->
+  <section>
+    <h2>1. Image Swap</h2>
+    <img class="swap" id="swapImage" src="https://via.placeholder.com/150/0000FF" alt="Swap Image"/>
+  </section>
+
+  <!-- Task 2: Show/Hide Media -->
+  <section>
+    <h2>2. Show/Hide Media File</h2>
+    <button onclick="toggleMedia()">Toggle Video</button>
+    <video id="mediaFile" width="320" height="240" controls class="hidden">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- Task 3: Scrolling Text -->
+  <section>
+    <h2>3. Scrolling Text Using JavaScript</h2>
+    <div id="scrollText">
+      <div id="scrollContent">📢 Welcome to our website! Enjoy browsing! 📢</div>
+    </div>
+  </section>
+
+  <!-- Task 4: Event Handling Practice -->
+  <section>
+    <h2>4. Event Handling Practice</h2>
+    <button id="dynamicBtn">Click Me</button>
+    <div id="eventOutput"></div>
+  </section>
+
+  <!-- Task 5: Store Locator -->
+  <section>
+    <h2>5. Store Locator</h2>
+    <select id="cityDropdown">
+      <option value="">--Select City--</option>
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Mumbai">Mumbai</option>
+      <option value="Bangalore">Bangalore</option>
+    </select>
+    <div id="storeAddress"></div>
+  </section>
+
+  <!-- Task 6: Shopping Cart -->
+  <section>
+    <h2>6. Shopping Website Functionalities</h2>
+    <div id="productList"></div>
+    <div class="cart">
+      <strong>Total Items:</strong> <span id="totalQty">0</span><br/>
+      <strong>Total Cost:</strong> ₹<span id="totalCost">0</span>
+    </div>
+  </section>
+
+  <!-- Task 7: Contact Form -->
+  <section>
+    <h2>7. Contact Form</h2>
+    <form id="contactForm">
+      <label>Name: <input type="text" id="name" required /></label>
+      <label>Email: <input type="email" id="email" required /></label>
+      <label>Message: <textarea id="message" required></textarea></label>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="formResponse"></div>
+  </section>
+
+  <script>
+    // 1. Image Swap
+    const swapImage = document.getElementById("swapImage");
+    swapImage.addEventListener("mouseover", () => {
+      swapImage.src = "https://via.placeholder.com/150/FF0000";
+    });
+    swapImage.addEventListener("mouseout", () => {
+      swapImage.src = "https://via.placeholder.com/150/0000FF";
+    });
+
+    // 2. Show/Hide Media File
+    function toggleMedia() {
+      const media = document.getElementById("mediaFile");
+      media.classList.toggle("hidden");
+    }
+
+    // 4. Event Handling
+    const dynamicBtn = document.getElementById("dynamicBtn");
+    const eventOutput = document.getElementById("eventOutput");
+    dynamicBtn.addEventListener("click", () => {
+      const p = document.createElement("p");
+      p.textContent = "You clicked the button!";
+      eventOutput.appendChild(p);
+    });
+
+    // 5. Store Locator
+    const storeData = [
+      { city: "Hyderabad", address: "123 HiTech City Road" },
+      { city: "Mumbai", address: "456 Bandra West Street" },
+      { city: "Bangalore", address: "789 Koramangala Lane" }
+    ];
+    document.getElementById("cityDropdown").addEventListener("change", function () {
+      const selectedCity = this.value;
+      const store = storeData.find(s => s.city === selectedCity);
+      document.getElementById("storeAddress").textContent = store ? store.address : "";
+    });
+
+    // 6. Shopping Cart
+    const products = [
+      { name: "Shirt", price: 499 },
+      { name: "Jeans", price: 999 },
+      { name: "Shoes", price: 1499 }
+    ];
+    let totalQty = 0;
+    let totalCost = 0;
+
+    const productList = document.getElementById("productList");
+    products.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `${item.name} - ₹${item.price} 
+        <button onclick="addToCart(${index})">Add to Cart</button>`;
+      productList.appendChild(div);
+    });
+
+    function addToCart(index) {
+      totalQty++;
+      totalCost += products[index].price;
+      document.getElementById("totalQty").textContent = totalQty;
+      document.getElementById("totalCost").textContent = totalCost;
+    }
+
+    // 7. Contact Form
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        document.getElementById("formResponse").innerHTML = "<p class='error'>All fields are required.</p>";
+      } else {
+        document.getElementById("formResponse").textContent = `Thanks, ${name}! Your message has been received.`;
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>

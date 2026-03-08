@@ -1,0 +1,13 @@
+const os=require('os')
+console.log("Operating System Platform: ",os.platform())
+console.log("OS Type: ",os.type())
+console.log("OS Release: ",os.release())
+console.log("OS Arch: ",os.arch())
+console.log("OS total memory: ",os.totalmem())
+console.log("OS free memory: ",os.freemem())
+console.log("OS uptime: ",os.uptime()/3600 ,"hours") //to hours
+console.log("OS Home directory: ",os.homedir())
+console.log("OS Userinfo: ",os.userInfo())
+console.log("OS CPUs: ",os.cpus())
+console.log("OS Temporary directory: ",os.tmpdir())
+console.log("OS Hostname: ",os.hostname())

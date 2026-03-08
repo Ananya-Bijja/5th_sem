@@ -1,0 +1,44 @@
+<!---Task 1: Show "hover" when cursor is on image
+✅ Output: When you move the mouse over the image, a text "hover" appears below the image.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hover Text</title>
+  <style>
+    #myImage {
+      width: 300px;
+      height: auto;
+    }
+    #hoverText {
+      font-weight: bold;
+      color: green;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h3>Task 1: Show Hover Text</h3>
+
+  <img id="myImage" src="https://via.placeholder.com/300" alt="Image">
+
+  <div id="hoverText">Hover</div>
+
+  <script>
+    const image = document.getElementById("myImage");
+    const hoverText = document.getElementById("hoverText");
+
+    image.addEventListener("mouseover", function() {
+      hoverText.style.display = "block";
+    });
+
+    image.addEventListener("mouseout", function() {
+      hoverText.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>

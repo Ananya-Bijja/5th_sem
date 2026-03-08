@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>WS Browser Test</title></head>
+<body>
+  <h3>WebSocket Test</h3>
+  <input id="msg" placeholder="Type a message">
+  <button id="send">Send</button>
+  <pre id="log"></pre>
+
+  <script>
+    const log = document.getElementById("log");
+    const ws = new WebSocket("ws://localhost:4000");
+
+    ws.onopen = () => log.innerText += " Connected\n";
+    ws.onmessage = (event) => log.innerText += " " + event.data + "\n";
+    ws.onclose = () => log.innerText += " Disconnected\n";
+
+    document.getElementById("send").onclick = () => {
+      const msg = document.getElementById("msg").value;
+      ws.send(msg);
+      log.innerText += " Sent: " + msg + "\n";
+    };
+  </script>
+</body>
+</html>

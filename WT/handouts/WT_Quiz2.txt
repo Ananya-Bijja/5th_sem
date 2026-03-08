@@ -1,0 +1,408 @@
+1. Which statement is true about let and var?
+A. Both have block scope
+B. let is hoisted and initialized to undefined
+C. let has a Temporal Dead Zone (TDZ)
+D. var cannot be redeclared
+
+Answer: C
+Explanation: let is block scoped and has a TDZ which throws ReferenceError if accessed before declaration.
+
+2. What is the output?
+
+function test() {
+  console.log(a);
+  var a = 5;
+}
+test();
+
+A. 5
+B. ReferenceError
+C. undefined
+D. TypeError
+Answer: C
+Explanation: var is hoisted and initialized to undefined.
+
+3. What is the output?
+
+console.log(0.1 + 0.2 === 0.3);
+
+A. true
+B. false
+C. Error
+D. undefined
+Answer: B
+Explanation: Due to floating point precision issues, 0.1 + 0.2 !== 0.3.
+
+
+4. What is the output?
+
+let x = () => arguments.length;
+console.log(x(1, 2));
+
+A. 2
+B. 0
+C. undefined
+D. Error
+Answer: D
+Explanation: Arrow functions don’t have their own arguments object.
+
+5. What will this code output?
+
+(function(){
+  var a = b = 5;
+})();
+console.log(typeof b);
+
+A. undefined
+B. number
+C. object
+D. ReferenceError
+Answer: B
+Explanation: b = 5 creates a global variable. a is local to the IIFE.
+
+6. What is the output?
+
+setTimeout(() => console.log('Hello'), 0);
+console.log('World');
+
+A. Hello World
+B. World Hello
+C. World
+D. Hello
+Answer: B
+Explanation: setTimeout is asynchronous; World logs first.
+
+7. What is the output?
+
+console.log([1,2,3] + [4,5,6]);
+A. [1,2,3,4,5,6]
+B. '1,2,34,5,6'
+C. '1,2,34,5,6'
+D. '1,2,34,5,6'
+Answer: D
+Explanation: Arrays are converted to strings during addition.
+
+
+8. What is the result?
+
+const person = {name: 'Ram'};
+person.name = 'Sam';
+console.log(person.name);
+
+A. Error
+B. Sam
+C. Ram
+D. undefined
+Answer: B
+Explanation: const only makes the reference immutable, not the object itself.
+
+9. What is the output?
+
+console.log(typeof typeof 1);
+
+A. number
+B. string
+C. object
+D. undefined
+Answer: B
+Explanation: typeof 1 returns "number", and typeof "number" is "string".
+
+
+10. What will be logged?
+
+(function() {
+  console.log(this);
+})();
+
+A. undefined
+B. window (in browser)
+C. {}
+D. null
+Answer: B
+Explanation: In non-strict mode, this inside IIFE refers to global object.
+
+
+11. What is the output of this code?
+
+let count = 0;
+const timer = setInterval(() => {
+  count++;
+  console.log(count);
+  if (count === 3) clearInterval(timer);
+}, 1000);
+
+A. Prints 1 2 3 at once
+B. Prints 1 2 3 one second apart
+C. Runs indefinitely
+D. Error
+Answer: B
+Explanation: setInterval schedules a repeating action every second; it’s cleared after 3 times.
+
+
+12. What is the output?
+
+const obj = { name: "Alice" };
+const copy = obj;
+copy.name = "Bob";
+console.log(obj.name);
+
+A. Alice
+B. Bob
+C. Error
+D. undefined
+Answer: B
+Explanation: Objects are reference types. Both variables point to the same memory.
+
+13. What is the result?
+
+const x = [1, 2, 3];
+x.length = 0;
+console.log(x);
+
+A. [1,2,3]
+B. []
+C. undefined
+D. Error
+Answer: B
+Explanation: Setting length to 0 clears the array.
+
+14. Which of the following is true about Object.freeze()?
+A. Makes object immutable
+B. Allows modification of nested objects
+C. Prevents reassignment
+D. Only works on arrays
+Answer: A
+Explanation: Object.freeze() prevents changes to existing properties.
+
+
+15. What will be the output?
+
+[1, 2, 3].reduce((acc, val) => acc + val, 0);
+A. 6
+B. [1,2,3]
+C. undefined
+D. Error
+Answer: A
+Explanation: Reduce adds all elements starting from 0.
+
+16. What will be logged?
+
+let a = 1;
+function foo() {
+  console.log(a);
+  let a = 2;
+}
+foo();
+
+A. 1
+B. 2
+C. undefined
+D. ReferenceError
+Answer: D
+Explanation: TDZ error due to accessing a before it's declared with let.
+
+
+17. Which event will detect page load completion?
+
+A. DOMContentLoaded
+B. load
+C. readyState
+D. onload
+Answer: B
+Explanation: load waits for full load including resources.
+
+18. What does navigator.userAgent return?
+
+A. Current tab
+B. User's OS only
+C. String with browser details
+D. User's IP
+Answer: C
+Explanation: Returns a string describing the user’s browser.
+
+19. What will be the result?
+
+let f = function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+};
+console.log(f(3));
+
+A. Error
+B. 6
+C. 9
+D. 3
+Answer: B
+Explanation: Named function expression enables recursion via factorial.
+
+20. What is currying in JavaScript?
+
+A. Rewriting a function with optional arguments
+B. Calling a function inside itself
+C. Transforming a function with multiple arguments into a chain of functions
+D. Immediately invoking a function
+
+Answer: C
+Explanation: Currying turns f(a,b) into f(a)(b).
+
+21. Which will result in an error?
+
+var x = 5;
+let x = 10;
+
+A. undefined
+B. 10
+C. 5
+D. SyntaxError
+
+Answer: D
+Explanation: Cannot redeclare a var variable with let in the same scope.
+
+23. What happens if you assign window.location.href?
+
+A. Reloads current page
+B. Navigates to new URL
+C. Opens new tab
+D. Does nothing
+Answer: B
+Explanation: window.location.href = 'url' navigates to that URL.
+
+24. What is event.target?
+
+A. The current DOM node
+B. The element on which the event was fired
+C. The top-most element
+D. A copy of the event object
+Answer: B
+Explanation: event.target is the originating source of the event.
+
+25. What will this output?
+
+const obj = { a: 1, b: 2 };
+console.log(Object.keys(obj));
+
+A. [1, 2]
+B. ['a', 'b']
+C. [a, b]
+D. Error
+Answer: B
+Explanation: Object.keys() returns array of string keys.
+
+
+26. What is the output?
+
+const arr = [1, 2, 3];
+arr[10] = 5;
+console.log(arr.length);
+
+A. 3
+B. 4
+C. 11
+D. Error
+Answer: C
+Explanation: JavaScript arrays are dynamic; assigning to index 10 expands the length to 11.
+
+
+27. What is the result of this code?
+
+console.log(typeof NaN);
+
+A. number
+B. NaN
+C. object
+D. undefined
+Answer: A
+Explanation: In JavaScript, typeof NaN is "number".
+
+28. What will this display?
+
+function test() {
+  console.log(this);
+}
+test();
+
+A. undefined
+B. window (in browser)
+C. null
+D. test
+Answer: B
+Explanation: In non-strict mode, this in a function refers to the global object.
+
+29. What is the difference between event.stopPropagation() and event.preventDefault()?
+A. One stops bubbling, the other prevents default behavior
+B. Both stop the event
+C. Both prevent bubbling
+D. Both stop default behavior
+Answer: A
+Explanation: stopPropagation() halts event bubbling; preventDefault() stops default action like form submission.
+
+
+30. Which of the following is not a UI event?
+A. onclick
+B. onmouseover
+C. onload
+D. ondata
+Answer: D
+Explanation: ondata is not a standard UI event.
+
+
+31. Which is true about arrow functions and constructors?
+
+A. Arrow functions can be constructors
+B. Arrow functions always have this
+C. Arrow functions cannot be constructors
+D. Arrow functions have prototype property
+Answer: C
+Explanation: Arrow functions can’t be used as constructors and lack this and prototype.
+
+32. What is the output?
+
+const foo = {};
+foo.bar = 42;
+console.log("bar" in foo);
+
+A. true
+B. false
+C. Error
+D. undefined
+Answer: A
+Explanation: The "in" operator checks if a property exists in an object.
+
+33. What does this code do?
+
+window.addEventListener("beforeunload", function (e) {
+  e.preventDefault();
+  e.returnValue = '';
+});
+
+A. Cancels event
+B. Prompts user before leaving the page
+C. Logs out the user
+D. Triggers navigation
+Answer: B
+Explanation: beforeunload triggers a confirmation dialog before leaving the page.
+
+34. Which line correctly navigates to a new page?
+A. window.redirect = "page.html";
+B. window.goto("page.html");
+C. window.location.href = "page.html";
+D. window.navigator("page.html");
+Answer: C
+Explanation: This is the correct syntax for redirection.
+
+35. What does this function return?
+
+(function(x) {
+  return (function(y) {
+    return x + y;
+  });
+})(10)(5);
+
+A. 10
+B. 15
+C. 5
+D. undefined
+Answer: B
+Explanation: This is currying; (10)(5) results in 10 + 5.
+
+

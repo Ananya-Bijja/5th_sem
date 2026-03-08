@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p>hello</p>
+  <p id="browser-info"></p> <!-- Added ID correctly -->
+</body>
+<script>
+  // 1. Show alert when page loads
+  alert('Page loaded');
+
+  // 2. Confirm before leaving the page
+  window.addEventListener('beforeunload', (event) => {
+    event.preventDefault();
+    event.returnValue = '';
+  });
+
+  // 3. Create a button that navigates to another page
+  const btn = document.createElement('button');
+  btn.innerText = 'Click Me';
+  btn.addEventListener('click', () => {
+    location.href = 'https://www.example.com';
+  });
+  document.body.appendChild(btn);
+
+  // 4. Display browser name
+  const userAgent = navigator.userAgent;
+  console.log(userAgent);
+
+  let browserName = 'Unknown';
+  if (userAgent.indexOf('Chrome') > -1) {
+    browserName = 'Chrome';
+  } else if (userAgent.indexOf('Firefox') > -1) {
+    browserName = 'Firefox';
+  } else if (userAgent.indexOf('Safari') > -1) {
+    browserName = 'Safari';
+  }
+
+  // Set the text inside the <p> with id="browser-info"
+  document.getElementById("browser-info").textContent = browserName;
+</script>
+</html>

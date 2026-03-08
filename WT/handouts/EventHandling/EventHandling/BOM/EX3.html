@@ -1,0 +1,19 @@
+<!--window.location.href – Get or redirect to a new URL-->
+
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="showURL()">Show Current URL</button>
+  <button onclick="redirect()">Go to Google</button>
+
+  <script>
+    function showURL() {
+      alert("Current URL: " + window.location.href);
+    }
+
+    function redirect() {
+      window.location.href = "https://www.google.com";
+    }
+  </script>
+</body>
+</html>

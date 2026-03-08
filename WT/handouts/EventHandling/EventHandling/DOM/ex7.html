@@ -1,0 +1,28 @@
+<!---
+Example:6. submit — When a form is submitted
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Submit Event</title>
+</head>
+<body>
+
+<h3>Enter your name:</h3>
+
+<form id="myForm">
+  <input type="text" id="nameInput" placeholder="Enter your name" required>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  document.getElementById("myForm").addEventListener("submit", function (e) {
+    e.preventDefault(); // ✅ Prevents form submission and page reload
+    const name = document.getElementById("nameInput").value;
+    alert("Hello, " + name); // ✅ Displays alert without reload
+  });
+</script>
+
+</body>
+</html>

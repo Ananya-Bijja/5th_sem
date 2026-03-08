@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Images with Values</title>
+  <style>
+    .image-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .item {
+      text-align: center;
+    }
+
+    img {
+      width: 150px;
+      height: 100px;
+      display: block;
+    }
+
+    .value {
+      margin-top: 5px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center">Display Value Below Each Image</h2>
+
+  <div class="image-container">
+    <div class="item">
+      <img src="https://via.placeholder.com/150" alt="Image 1">
+      <div class="value" id="value0"></div>
+    </div>
+    <div class="item">
+      <img src="https://via.placeholder.com/150" alt="Image 2">
+      <div class="value" id="value1"></div>
+    </div>
+    <div class="item">
+      <img src="https://via.placeholder.com/150" alt="Image 3">
+      <div class="value" id="value2"></div>
+    </div>
+    <div class="item">
+      <img src="https://via.placeholder.com/150" alt="Image 4">
+      <div class="value" id="value3"></div>
+    </div>
+    <div class="item">
+      <img src="https://via.placeholder.com/150" alt="Image 5">
+      <div class="value" id="value4"></div>
+    </div>
+  </div>
+
+  <script>
+    const valuesArray = [10, 20, 30, 40, 50];
+
+    valuesArray.forEach((value, index) => {
+      document.getElementById(`value${index}`).textContent = `Value: ${value}`;
+    });
+  </script>
+
+</body>
+</html>
+
+
+<!--valuesArray.forEach((value, index) => {
+  document.getElementById(`value${index}`).textContent = `Value: ${value}`;
+});
+
+ 1. valuesArray.forEach(...)
+forEach() is a JavaScript array method.
+
+It loops through each item in the array.
+
+It takes a callback function as an argument.
+
+In this case, the callback is:
+(value, index) => {
+  ...
+}
+
+
+2. (value, index) => { ... }
+This is an arrow function with two parameters:
+
+value – the current element in the array (e.g., 10, 20, etc.).
+
+index – the index of the current element (e.g., 0, 1, 2, etc.).
+
+
+3. document.getElementById(value${index})
+Dynamically gets an HTML element by its ID.
+
+Template literal syntax `value${index}` creates strings like:
+
+value0 (when index is 0)
+
+value1 (when index is 1)
+
+and so on...
+
+So, this line is trying to find elements with IDs: value0, value1, value2, etc.
+
+4.textContent = Value: ${value};
+This sets the text content of the HTML element to show the value.
+
+For example, if value = 30, the element's content becomes:
+
+
+-->

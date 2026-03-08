@@ -1,0 +1,10 @@
+[
+    { "name": "Apple", "type": "Stone Fruit", "price": 50, "desc": "Crisp and sweet, great for snacking.", "img": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&q=80&w=500" },
+    { "name": "Avocado", "type": "Exotic", "price": 95, "desc": "Creamy and rich in healthy fats.", "img": "https://images.unsplash.com/photo-1525381992525-168d6c757a3e?auto=format&fit=crop&q=80&w=500" },
+    { "name": "Banana", "type": "Tropical", "price": 20, "desc": "A great source of potassium.", "img": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&q=80&w=500" },
+    { "name": "Blueberry", "type": "Berry", "price": 120, "desc": "Rich in antioxidants and flavor.", "img": "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&q=80&w=500" },
+    { "name": "Cantaloupe", "type": "Melon", "price": 60, "desc": "Sweet and juicy summer melon.", "img": "https://images.unsplash.com/photo-1571575239976-181827c148a0?auto=format&fit=crop&q=80&w=500" },
+    { "name": "Cherry", "type": "Stone Fruit", "price": 180, "desc": "Sweet, tart, and delicious.", "img": "https://images.unsplash.com/photo-1528820352003-936a2b85239e?auto=format&fit=crop&q=80&w=500" },
+    { "name": "Grapes", "type": "Berry", "price": 70, "desc": "Perfect for a healthy snack.", "img": "https://images.unsplash.com/photo-1537952089254-25d21a248f3b?auto=format&fit=crop&q=80&w=500" },
+    { "name": "Guava", "type": "Tropical", "price": 55, "desc": "A tropical treat rich in vitamin C.", "img": "https://images.unsplash.com/photo-1616875042459-19b884d6af35?auto=format&fit=crop&q=80&w=500" }
+]

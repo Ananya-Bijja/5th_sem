@@ -1,0 +1,22 @@
+<!--Example:5. keyup — When a key is released-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="text" id="keyUpInput" placeholder="Release a key...">
+
+<script>
+  document.getElementById("keyUpInput").addEventListener("keyup", function (event) {
+    alert("Key released: " + event.key);
+  });
+  //What happens?:When you release a key after typing, it logs the key that was released.
+
+</script>
+
+</body>
+</html>
+

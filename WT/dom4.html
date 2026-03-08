@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button class="myBtn">BUTTON 1</button>
+    <button class="myBtn">BUTTON 2</button>
+    <button class="myBtn">BUTTON 3</button>
+
+    <script>
+        const btn=document.querySelectorAll('.myBtn');
+        btn.forEach(b=>{
+            b.addEventListener('click',function(event){
+                console.log(event);
+                console.log("You clicked!",event.target.outerHTML);
+            })
+        })
+    </script>
+</body>
+</html>

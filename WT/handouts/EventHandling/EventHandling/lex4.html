@@ -1,0 +1,41 @@
+<!--Bonus Tip (Toggle with one button):
+You can use a single button to toggle show/hide like this:
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Toggle Image Show/Hide</title>
+  <style>
+    #myImage {
+      width: 300px;
+      height: auto;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Show / Hide Image with One Button</h2>
+
+  <button onclick="toggleImage()">Show/Hide Image</button>
+
+  <br><br>
+
+  <img id="myImage" src="https://via.placeholder.com/300" alt="Sample Image">
+
+  <script>
+    function toggleImage() {
+      const img = document.getElementById("myImage");
+      // If display is none or empty (first time), show the image
+      if (img.style.display === "none" || img.style.display === "") {
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>

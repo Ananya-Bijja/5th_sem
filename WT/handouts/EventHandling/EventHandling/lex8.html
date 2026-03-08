@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Cart with Quantity</title>
+  <style>
+    .item {
+      display: inline-block;
+      margin: 20px;
+      text-align: center;
+    }
+    img {
+      width: 150px;
+      height: 150px;
+    }
+    #cart {
+      margin-top: 30px;
+      border-collapse: collapse;
+      width: 90%;
+    }
+    #cart th, #cart td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    .cart-img {
+      width: 60px;
+      height: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Product List</h2>
+
+<div id="product-list">
+  <!-- Images only, text will be added via JS -->
+  <div class="item">
+    <img src="APPLE.jpeg" alt="Apple">
+  </div>
+
+  <div class="item">
+    <img src="banana.jpeg" alt="Banana">
+  </div>
+
+  <div class="item">
+    <img src="mango.jpeg" alt="Mango">
+  </div>
+</div>
+
+<h2>Cart</h2>
+<table id="cart">
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Quantity</th>
+      <th>Cost (Each)</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="cart-body">  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3"><strong>Total Amount</strong></td>
+      <td colspan="2" id="total-cost">₹0</td>
+    </tr>
+  </tfoot>
+</table>
+
+<script>
+  // Only product name and cost here
+  const products = [
+    { name: "Apple", cost: 50 },
+    { name: "Banana", cost: 20 },
+    { name: "Mango", cost: 70 }
+  ];
+
+  // Map name to image for displaying in cart
+  const imageMap = {
+    "Apple": "APPLE.jpeg",
+    "Banana": "banana.jpeg",
+    "Mango": "mango.jpeg"
+  };
+
+  const cartItems = [];
+
+  const productList = document.getElementById("product-list");
+  const productDivs = productList.querySelectorAll(".item");
+
+  // Inject name, cost, and button using JS
+  products.forEach((product, index) =>
+   {
+    const div = productDivs[index];
+
+    const info = document.createElement("div");
+    info.innerHTML = `
+      <p><strong>${product.name}</strong></p>
+      <p>Cost: ₹${product.cost}</p>
+      <button onclick="addToCart(${index})">Add to Cart</button>
+    `;
+
+    div.appendChild(info);
+  });
+
+  function addToCart(index) 
+  {
+    const product = products[index];
+    const existingItem = cartItems.find(item => item.name === product.name);
+
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cartItems.push({ name: product.name, cost: product.cost, quantity: 1 });
+    }
+
+    renderCart();
+  }
+
+  function removeFromCart(index) 
+  {
+    cartItems.splice(index, 1);
+    renderCart();
+  }
+
+  function renderCart()
+   {
+    const cartBody = document.getElementById("cart-body");
+    const totalCost = document.getElementById("total-cost");
+
+    cartBody.innerHTML = "";
+    let total = 0;
+
+    cartItems.forEach((item, index) => 
+    {
+      const itemTotal = item.cost * item.quantity;
+      total += itemTotal;
+      const imageSrc = imageMap[item.name] || "";
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><img src="${imageSrc}" class="cart-img" alt="${item.name}"><br>${item.name}</td>
+        <td>${item.quantity}</td>
+        <td>₹${item.cost}</td>
+        <td>₹${itemTotal}</td>
+        <td><button onclick="removeFromCart(${index})">Remove</button></td>
+      `;
+
+      cartBody.appendChild(row);
+    });
+
+    totalCost.innerText = "₹" + total;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Data Display</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select {
+      padding: 6px;
+      width: 250px;
+    }
+    #output {
+      margin-top: 30px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>User Registration Form</h2>
+
+  <form id="userForm">
+    <label>Username:
+      <input type="text" id="username" required>
+    </label>
+
+    <label>Email:
+      <input type="email" id="email" required>
+    </label>
+
+    <label>Phone:
+      <input type="tel" id="phone" required>
+    </label>
+
+    <label>Password:
+      <input type="password" id="password" required>
+    </label>
+
+    <label>Gender:
+      <select id="gender">
+        <option value="">--Select--</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </label>
+
+    <br><br>
+    <button type="button" onclick="displayData()">Submit</button>
+  </form>
+
+  <div id="output"></div>
+
+  <script>
+    function displayData()
+     {
+      // Get values from form
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const password = document.getElementById("password").value;
+      const gender = document.getElementById("gender").value;
+
+      // Display the collected data
+      const outputDiv = document.getElementById("output");
+      outputDiv.innerHTML = `
+        <h3>Collected Data:</h3>
+        <p><strong>Username:</strong> ${username}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Password:</strong> ${password}</p>
+        <p><strong>Gender:</strong> ${gender}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
